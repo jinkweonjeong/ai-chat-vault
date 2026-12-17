@@ -17,7 +17,7 @@ Public site and legal documents for the **AI Chat Vault** Chrome extension
 - `privacy.html` is the canonical policy URL for the store listing. **Do not edit it here** —
   the source is the line-for-line HTML in the extension repository; this repository only
   publishes it so the store can link to a stable public address.
-- Contact: 212000@naver.com · Pro is sold through the Polar store (`$5/month` or `$39/year`, 7-day refund).
+- Contact: 212000@naver.com · Pro is sold through the Polar store (launch pricing: $2.99/month, $19/year with a 7-day free trial, or $39 lifetime one-time; 7-day refund).
 
 AI Chat Vault is an independent product. It is not affiliated with, endorsed by or sponsored by
 OpenAI, Anthropic or Google. ChatGPT, Claude and Gemini are trademarks of their respective owners.

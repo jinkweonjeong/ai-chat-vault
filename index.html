@@ -183,6 +183,8 @@
   .price .per{font-size:14px; color:var(--mute)}
   .price-alt{margin:0 0 20px; font-size:13.5px; color:var(--dim)}
   .price-alt b{color:var(--ink); font-weight:620}
+  .trial{margin:-8px 0 20px; padding:10px 12px; border-radius:9px; background:var(--accent-soft); border:1px solid var(--accent-line); font-size:13px; color:var(--dim); line-height:1.5}
+  .trial b{color:var(--accent-deep); font-weight:650}
   .plan ul{list-style:none; margin:0 0 22px; padding:0; display:grid; gap:9px; font-size:14.5px; color:var(--dim)}
   .plan li{display:grid; grid-template-columns:18px 1fr; gap:9px; align-items:start}
   .plan li svg{width:15px; height:15px; margin-top:4px; stroke:var(--accent); fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
@@ -429,7 +431,7 @@
       <div class="section-head">
         <p class="kicker">Pricing</p>
         <h2>Free to start. Pro when you need it.</h2>
-        <p class="sub">Pro is a licence key from our Polar store. It unlocks on the browser where you enter it — no account is created inside the extension.</p>
+        <p class="sub">Pro is a licence key from our Polar store. It unlocks on the browser where you enter it — no account is created inside the extension. Launch pricing: $2.99/month, $19/year or $39 lifetime, and monthly and yearly plans start with a 7-day free trial.</p>
       </div>
       <div class="plans">
         <div class="plan">
@@ -447,10 +449,11 @@
           <p class="foot">Free stays free. Nothing you saved is ever locked behind a payment.</p>
         </div>
         <div class="plan pro">
-          <h3>Pro <span class="badge">Best value</span></h3>
+          <h3>Pro <span class="badge">Launch pricing</span></h3>
           <p class="for">For a vault you actually work out of.</p>
-          <p class="price"><span class="num">$5</span><span class="per">/ month</span></p>
-          <p class="price-alt">or <b>$39 / year</b> — save 35%</p>
+          <p class="price"><span class="num">$2.99</span><span class="per">/ month</span></p>
+          <p class="price-alt">or <b>$19 / year</b> — save 47% · or <b>$39 lifetime</b> — one payment</p>
+          <p class="trial"><b>7-day free trial</b> on the monthly and yearly plans — no charge for 7 days. Cancel before it ends and you pay nothing.</p>
           <ul>
             <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Everything in Free</li>
             <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Unlimited folders</li>
@@ -458,11 +461,11 @@
             <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Batch export to Markdown, JSON and print-ready PDF</li>
             <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>No device limit — one key covers your own use</li>
           </ul>
-          <p class="foot">7-day money-back guarantee. Cancel any time and the extension returns to Free.</p>
+          <p class="foot">7-day money-back guarantee. Cancel any time and the extension returns to Free. A lifetime key is a one-time purchase and does not expire.</p>
         </div>
       </div>
       <p class="pricing-note">
-        <strong>How the licence works:</strong> after checkout, Polar shows your key. Paste it into the
+        <strong>How the licence works:</strong> monthly and yearly plans start with a 7-day free trial. After checkout, Polar shows your key. Paste it into the
         extension’s settings and Pro unlocks. If a subscription ends, the key stops validating and the
         extension goes back to Free — the chats you saved stay readable and exportable one by one.
       </p>
@@ -505,6 +508,12 @@
           <summary>What happens to my saved chats if I stop paying for Pro?</summary>
           <div class="answer">
             <p>They stay. You keep every saved conversation, you can open all of them, search titles and export them one by one as Markdown. Only the Pro extras — unlimited folders, full-text search and batch export — switch off.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How does the 7-day free trial work?</summary>
+          <div class="answer">
+            <p>Monthly and yearly Pro plans start with a 7-day free trial. You enter payment details at Polar checkout, but nothing is charged for the first 7 days. Cancel before the trial ends and you pay nothing; if you do nothing, the subscription starts at the end of the trial. The $39 lifetime option is a one-time purchase and does not include a trial.</p>
           </div>
         </details>
         <details>
@@ -574,8 +583,9 @@
   "url": "https://jinkweonjeong.github.io/ai-chat-vault/",
   "offers": [
     { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
-    { "@type": "Offer", "name": "Pro monthly", "price": "5", "priceCurrency": "USD" },
-    { "@type": "Offer", "name": "Pro yearly", "price": "39", "priceCurrency": "USD" }
+    { "@type": "Offer", "name": "Pro monthly", "price": "2.99", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Pro yearly", "price": "19", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Pro lifetime", "price": "39", "priceCurrency": "USD" }
   ]
 }
 </script>
