@@ -1,17 +1,23 @@
 # ai-chat-vault
 
-Public hosting for the legal documents of the **AI Chat Vault** Chrome extension
+Public site and legal documents for the **AI Chat Vault** Chrome extension
 (ChatGPT · Claude · Gemini — one local vault with folders, full-text search and Markdown · JSON · PDF export).
 
-| Document | URL |
+| Page | URL |
 |---|---|
+| Product landing page | https://jinkweonjeong.github.io/ai-chat-vault/ |
 | Privacy Policy | https://jinkweonjeong.github.io/ai-chat-vault/privacy.html |
 
-- Hosted with GitHub Pages from the `main` branch (root).
-- `index.html` redirects to `privacy.html`, so the root URL shows the same policy.
-- The policy source is the line-for-line HTML in the extension repository;
-  this repository only publishes it so the Chrome Web Store can link to a stable public URL.
-- Contact: 212000@naver.com
+- Hosted with GitHub Pages from the `main` branch (root). No build step: plain HTML and CSS.
+- `index.html` is the product page linked from the Chrome Web Store **Homepage URL** field
+  (hero, features, privacy summary, full-text-search preview, Free vs Pro pricing, FAQ, contact).
+  Its screenshots in `assets/` come from the store listing (`store-assets/screenshot-1.png`,
+  `screenshot-2.png` in the extension repository); `assets/vault-panel.png` is the right-hand
+  side-panel crop of screenshot 1.
+- `privacy.html` is the canonical policy URL for the store listing. **Do not edit it here** —
+  the source is the line-for-line HTML in the extension repository; this repository only
+  publishes it so the store can link to a stable public address.
+- Contact: 212000@naver.com · Pro is sold through the Polar store (`$5/month` or `$39/year`, 7-day refund).
 
-AI Chat Vault is an independent product. It is not affiliated with, endorsed by, or sponsored by
+AI Chat Vault is an independent product. It is not affiliated with, endorsed by or sponsored by
 OpenAI, Anthropic or Google. ChatGPT, Claude and Gemini are trademarks of their respective owners.
