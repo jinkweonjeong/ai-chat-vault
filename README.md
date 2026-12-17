@@ -1,11 +1,11 @@
-# ai-chat-vault-legal
+# ai-chat-vault
 
 Public hosting for the legal documents of the **AI Chat Vault** Chrome extension
 (ChatGPT · Claude · Gemini — one local vault with folders, full-text search and Markdown · JSON · PDF export).
 
 | Document | URL |
 |---|---|
-| Privacy Policy | https://jinkweonjeong.github.io/ai-chat-vault-legal/privacy.html |
+| Privacy Policy | https://jinkweonjeong.github.io/ai-chat-vault/privacy.html |
 
 - Hosted with GitHub Pages from the `main` branch (root).
 - `index.html` redirects to `privacy.html`, so the root URL shows the same policy.
