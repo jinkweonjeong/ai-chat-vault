@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — AI Chat Vault</title>
-<meta name="description" content="Privacy policy for the AI Chat Vault Chrome extension: local storage only, no account, no server, one optional licence check.">
+<meta name="description" content="Privacy policy for the AI Chat Vault Chrome extension: local storage only, no account, no server, an optional Polar licence check that is re-checked at start-up and daily.">
 <style>
   :root {
     --ink: #16181d; --dim: #4d5462; --mute: #7b8291;
@@ -52,9 +52,12 @@
   }
   .callout p { margin: 0; color: #3b3554; }
   table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 6px 0 16px; }
+  .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 6px 0 16px; }
+  .table-wrap table { margin: 0; }
   th, td { text-align: left; vertical-align: top; padding: 9px 12px; border: 1px solid var(--line); }
   th { background: var(--soft); font-weight: 620; color: var(--ink); }
   td { color: var(--dim); }
+  td code { overflow-wrap: anywhere; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
   .divider { border: 0; border-top: 1px solid var(--line); margin: 56px 0 40px; }
   .lang-label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 650; }
@@ -64,6 +67,7 @@
     nav.toc ol { columns: 1; }
     h1 { font-size: 27px; }
     .wrap { padding: 36px 18px 64px; }
+    th, td { padding: 7px 8px; font-size: 13.5px; }
   }
 </style>
 </head>
@@ -84,16 +88,16 @@
     </div>
   </div>
   <h1>Privacy Policy</h1>
-  <p class="lede">The extension keeps the conversations you save on your own computer. No account, no server, and no upload — with one optional licence check when you enter a Pro key.</p>
+  <p class="lede">The extension keeps the conversations you save on your own computer. No account, no server, and no upload — with an optional Polar licence check when you enter a Pro key, re-checked at browser start-up and about once a day while a key is stored.</p>
   <div class="meta">
-    <span><b>Effective date:</b> <span class="fill">2026-12-17</span></span>
+    <span><b>Effective date:</b> <span class="fill">2026-12-19</span></span>
     <span><b>Contact:</b> <span class="fill">212000@naver.com</span></span>
     <span><b>Version:</b> 1.0.0</span>
   </div>
 </header>
 
 <div class="callout">
-  <p><strong>In one line:</strong> your conversations never leave your computer. The only request the extension can make is a licence check that sends your Pro key and nothing else.</p>
+  <p><strong>In one line:</strong> your conversations never leave your computer. The only request the extension can make is a licence check that sends your Pro key and nothing else — when you enter the key, at browser start-up, and about once a day while a key is stored.</p>
 </div>
 
 <nav class="toc" aria-label="Contents">
@@ -124,15 +128,17 @@
 
 <section id="stores">
   <h2>2. What it stores, and where</h2>
+  <div class="table-wrap">
   <table>
     <thead><tr><th>Data</th><th>Where it is kept</th><th>Why</th></tr></thead>
     <tbody>
       <tr><td>Saved conversations (title, URL, message text, folder, timestamps)</td><td><code>chrome.storage.local</code>, in your browser profile</td><td>So you can search and export them later</td></tr>
       <tr><td>Folders and settings</td><td>same</td><td>same</td></tr>
-      <tr><td>Masked licence key and its validation result</td><td>same</td><td>So the extension knows whether Pro is unlocked</td></tr>
+      <tr><td>Licence key you enter (kept in <code>chrome.storage.local</code> so the extension can re-check it automatically; shown masked — first four and last four characters — in the interface) and its validation result</td><td>same</td><td>So the extension knows whether Pro is unlocked and can re-check the key with Polar</td></tr>
       <tr><td>A temporary print job</td><td><code>chrome.storage.session</code>, cleared when the browser closes</td><td>To render the print / PDF view</td></tr>
     </tbody>
   </table>
+  </div>
   <ul>
     <li>Each conversation is kept up to 3,000,000 characters; longer ones are trimmed and flagged as trimmed.</li>
     <li>This data is <strong>not</strong> synced by us. <code>chrome.storage.local</code> is not part of Chrome Sync, so it stays on this device.</li>
@@ -146,8 +152,9 @@
   <ul>
     <li><strong>Sent:</strong> the licence key, organisation id, benefit id.</li>
     <li><strong>Not sent:</strong> any conversation, title, URL, folder, note or usage statistic.</li>
-    <li>The result (valid, invalid, expiry date) is stored locally.</li>
-    <li>If the check cannot reach Polar, a previously verified key keeps working for up to 7 days.</li>
+    <li><strong>When:</strong> when you enter or replace the key, when Chrome starts, and about once a day after that while a key is stored. If a subscription ends or the key is revoked, the next check returns the extension to the Free plan.</li>
+    <li>The key and the result (valid, invalid, expiry date) are stored locally so the check can run again.</li>
+    <li>If the check cannot reach Polar, a previously verified key keeps working for up to 7 days; after that Pro pauses until a check succeeds again.</li>
     <li>Polar's handling of that request is covered by <a href="https://polar.sh/legal/privacy" rel="noopener">Polar's privacy policy</a>.</li>
   </ul>
 </section>
@@ -170,16 +177,19 @@
 
 <section id="permissions">
   <h2>6. Permissions in plain language</h2>
+  <div class="table-wrap">
   <table>
     <thead><tr><th>Permission</th><th>Why it is needed</th></tr></thead>
     <tbody>
       <tr><td><code>storage</code>, <code>unlimitedStorage</code></td><td>Save conversations locally. Long, code-heavy chats exceed Chrome's default 10 MB quota.</td></tr>
       <tr><td><code>activeTab</code>, <code>scripting</code></td><td>After an install, update or extension reload, a tab that was already open has no reader in it yet. These permissions attach the same reader only when you ask to save or open the panel on that tab.</td></tr>
       <tr><td><code>sidePanel</code></td><td>The main interface is a Chrome side panel, so it can stay open next to the chat page.</td></tr>
+      <tr><td><code>alarms</code></td><td>Re-check the stored Pro licence key with Polar at browser start-up and about once a day, so a cancelled subscription returns the extension to Free.</td></tr>
       <tr><td>Host access: the four chat sites</td><td>Read the conversation you choose to save.</td></tr>
-      <tr><td>Host access: <code>api.polar.sh</code></td><td>Validate a Pro licence key when you enter one.</td></tr>
+      <tr><td>Host access: <code>api.polar.sh</code></td><td>Validate a Pro licence key when you enter one and re-check it automatically.</td></tr>
     </tbody>
   </table>
+  </div>
   <p>The extension does <strong>not</strong> request <code>tabs</code>, <code>downloads</code>, <code>clipboardWrite</code>, <code>history</code>, <code>cookies</code> or <code>webRequest</code>.</p>
 </section>
 
@@ -214,10 +224,10 @@
 <section id="ko">
   <p class="lang-label">한국어</p>
   <h2>개인정보처리방침 (요약)</h2>
-  <p>AI Chat Vault는 저장한 대화를 <strong>내 브라우저 안에만</strong> 둡니다. 서버도, 계정도, 업로드도 없습니다. Pro 라이선스 키를 입력할 때 Polar에 키를 검증하는 요청 한 번만 외부로 나가며, 그 요청에는 대화 내용이 실리지 않습니다.</p>
+  <p>AI Chat Vault는 저장한 대화를 <strong>내 브라우저 안에만</strong> 둡니다. 서버도, 계정도, 업로드도 없습니다. Pro 라이선스 키를 입력할 때, 브라우저 시작 시, 그리고 키를 보관하는 동안 하루에 약 한 번 Polar에 키를 검증하는 요청만 외부로 나가며, 그 요청에는 대화 내용이 실리지 않습니다.</p>
   <ul>
     <li><strong>읽는 것:</strong> 사용자가 저장을 누른 그 탭의 대화(제목·주소·본문). 계정 정보·초안·쿠키·다른 탭·방문 기록은 읽지 않습니다.</li>
-    <li><strong>저장하는 곳:</strong> 브라우저 프로필의 <code>chrome.storage.local</code>. 우리 쪽으로 동기화되지 않습니다.</li>
+    <li><strong>저장하는 곳:</strong> 브라우저 프로필의 <code>chrome.storage.local</code>. 우리 쪽으로 동기화되지 않습니다. 입력한 라이선스 키는 자동 재검증을 위해 이 저장소에 보관하고(화면 표시는 앞뒤 4자만 마스킹), 검증 결과도 함께 저장합니다.</li>
     <li><strong>외부 통신:</strong> <code>api.polar.sh</code> 라이선스 검증뿐. 키·조직 ID·혜택 ID만 전송합니다.</li>
     <li><strong>하지 않는 것:</strong> 분석·광고·추적 코드, 데이터 판매, 원격 코드 실행 모두 없습니다.</li>
     <li><strong>삭제:</strong> 사이드패널 → 설정 → <em>Delete all saved chats</em>, 또는 확장 제거.</li>
@@ -226,7 +236,7 @@
 </section>
 
 <footer>
-  <p>AI Chat Vault — Privacy Policy · Effective <span class="fill">2026-12-17</span> · This page is the canonical policy for the Chrome Web Store listing.</p>
+  <p>AI Chat Vault — Privacy Policy · Effective <span class="fill">2026-12-19</span> · This page is the canonical policy for the Chrome Web Store listing.</p>
 </footer>
 
 </div>

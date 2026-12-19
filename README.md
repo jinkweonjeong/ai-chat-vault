@@ -21,7 +21,7 @@ and the public privacy policy for our second extension, **LoopCraft AB — YouTu
   publishes it so the store can link to a stable public address.
 - `loopcraft-privacy.html` is the canonical policy URL for the **LoopCraft AB — YouTube A-B Repeater**
   Chrome extension (`youtube-ab-looper-ext/`, v1.0.0). Source text: `youtube-ab-looper-ext/docs/PRIVACY.md`.
-  Effective 2026-12-18. Contact 212000@naver.com. Not affiliated with YouTube or Google.
+  Effective 2026-12-19. Contact 212000@naver.com. Not affiliated with YouTube or Google.
 - Contact: 212000@naver.com · AI Chat Vault Pro is sold through the Polar store (launch pricing: $2.99/month, $19/year with a 7-day free trial, or $39 lifetime one-time; 7-day refund).
   LoopCraft AB Pro is sold through the Polar store (launch pricing: $2.99/month with a 7-day free trial, or $14.99 lifetime one-time).
 
