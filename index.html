@@ -69,6 +69,7 @@
   .btn-ghost{background:#fff; border-color:var(--line-strong); color:var(--ink)}
   .btn-ghost:hover{border-color:#c3c6d4; background:#fcfcff}
   .btn svg{width:16px; height:16px}
+  .btn[disabled]{opacity:.55; cursor:not-allowed; pointer-events:none; box-shadow:none; transform:none; filter:grayscale(.25)}
 
   /* ---------- hero ---------- */
   .hero{position:relative; overflow:hidden; border-bottom:1px solid var(--line)}
@@ -465,9 +466,9 @@
             <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>No device limit — one key covers your own use</li>
           </ul>
           <div class="cta">
-            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_OfLGE6YNzwBXq8dWz1mTrnAh0NKZT38wxWLC53B5u50" target="_blank" rel="noopener">Start 7-day free trial</a>
+            <button class="btn btn-primary" type="button" disabled aria-disabled="true">Checkout opens at launch</button>
           </div>
-          <p class="cta-note">Opens the secure Polar checkout — pick Monthly ($2.99), Yearly ($19) or Lifetime ($39) there.</p>
+          <p class="cta-note">Payments are closed for now — the Chrome Web Store listing is not live yet. Pricing above is the planned launch pricing; Polar checkout opens here once the listing goes live.</p>
           <p class="foot">7-day money-back guarantee. Cancel any time and the extension returns to Free. A lifetime key is a one-time purchase and does not expire.</p>
         </div>
       </div>
@@ -475,6 +476,10 @@
         <strong>How the licence works:</strong> monthly and yearly plans start with a 7-day free trial. After checkout, Polar shows your key. Paste it into the
         extension’s settings and Pro unlocks. If a subscription ends, the key stops validating and the
         extension goes back to Free — the chats you saved stay readable and exportable one by one.
+        When a key has already been verified and the extension cannot reach Polar (offline or a
+        service outage), Pro keeps working for up to 7 days (<code>GRACE_DAYS: 7</code>) from the last
+        successful check; after 7 days without a successful check it returns to Free, keeps your key,
+        and Pro comes back on the next successful check. This applies to lifetime keys too.
       </p>
     </div>
   </section>
@@ -508,7 +513,7 @@
         <details>
           <summary>What can the extension actually see?</summary>
           <div class="answer">
-            <p>Only the conversation open on those three sites, and only when you ask it to save. Host permissions are limited to those domains plus <code>api.polar.sh</code> for the optional licence check. Nothing else is read, and nothing is sent anywhere.</p>
+            <p>Only the conversation open on those three sites, and only when you ask it to save. Host permissions are limited to those domains plus <code>api.polar.sh</code> for the optional licence check. Nothing else is read. The only data that leaves your browser is the licence key you enter for Pro, which is sent to Polar to verify it.</p>
           </div>
         </details>
         <details>
@@ -521,6 +526,12 @@
           <summary>How does the 7-day free trial work?</summary>
           <div class="answer">
             <p>Monthly and yearly Pro plans start with a 7-day free trial. You enter payment details at Polar checkout, but nothing is charged for the first 7 days. Cancel before the trial ends and you pay nothing; if you do nothing, the subscription starts at the end of the trial. The $39 lifetime option is a one-time purchase and does not include a trial.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What happens if the licence check can’t reach Polar?</summary>
+          <div class="answer">
+            <p>Your licence key is sent to Polar when you activate Pro and re-checked about once a day. If that check cannot reach Polar (for example, you are offline), a key that was already verified keeps Pro working for up to 7 days (<code>GRACE_DAYS: 7</code>) from the last successful check. After 7 days without a successful check, the extension returns to Free until the next successful check — your saved key is kept, and this applies to lifetime keys too. Your conversations never leave your computer; only the licence key is sent, and only for this check.</p>
           </div>
         </details>
         <details>
