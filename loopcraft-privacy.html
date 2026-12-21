@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — LoopCraft AB (YouTube A-B Repeater)</title>
-<meta name="description" content="Privacy policy for the LoopCraft AB Chrome extension: loops and settings stay in chrome.storage.local, no account, no server, no analytics, an optional Polar licence check re-checked at start-up and daily.">
+<meta name="description" content="Privacy policy for the LoopCraft AB Chrome extension: loops and settings stay in chrome.storage.local, no account, no server, no analytics, an optional Gumroad licence check re-checked at start-up and daily.">
 <style>
   :root {
     --ink: #16181d; --dim: #4d5462; --mute: #7b8291;
@@ -91,9 +91,9 @@
     </div>
   </div>
   <h1>Privacy Policy</h1>
-  <p class="lede">LoopCraft AB repeats a part of a YouTube video for you. Your saved loops and settings stay <strong>on your own computer</strong> — no account, no server, no analytics. The only network request it can make is an optional licence check with Polar when you enter a Pro key, re-checked at browser start-up and about once a day while a key is stored.</p>
+  <p class="lede">LoopCraft AB repeats a part of a YouTube video for you. Your saved loops and settings stay <strong>on your own computer</strong> — no account, no server, no analytics. The only network request it can make is an optional licence check with Gumroad when you enter a Pro key, re-checked at browser start-up and about once a day while a key is stored.</p>
   <div class="meta">
-    <span><b>Effective date:</b> 2026-12-19</span>
+    <span><b>Effective date:</b> 2026-12-21</span>
     <span><b>Contact:</b> <a href="mailto:212000@naver.com">212000@naver.com</a></span>
     <span><b>Applies to:</b> “LoopCraft AB — YouTube A-B Repeater”, v1.0.0</span>
   </div>
@@ -121,7 +121,7 @@
 
 <section id="short">
   <h2>1. The short version</h2>
-  <p>LoopCraft AB repeats a part of a YouTube video for you. Your saved loops, notes and settings stay <strong>on your computer</strong>. The extension has no server, no account and no analytics. The only network request it can make is an optional licence check with Polar when you enter a Pro key (and its automatic re-check at start-up and about once a day), and that request contains the key and nothing else about what you watch.</p>
+  <p>LoopCraft AB repeats a part of a YouTube video for you. Your saved loops, notes and settings stay <strong>on your computer</strong>. The extension has no server, no account and no analytics. The only network request it can make is an optional licence check with Gumroad when you enter a Pro key (and its automatic re-check at start-up and about once a day), and that request contains the key and the public product id only — nothing else about what you watch.</p>
 </section>
 
 <section id="reads">
@@ -141,7 +141,7 @@
     <thead><tr><th>Data</th><th>Where it is kept</th><th>Why</th></tr></thead>
     <tbody>
       <tr><td>Saved loops (video id, title, A and B points, speed, repeat count, optional name), recent videos, settings</td><td><code>chrome.storage.local</code>, inside your browser profile</td><td>So a loop comes back the next time you open that video</td></tr>
-      <tr><td>Licence key you enter (kept locally so the extension can re-check it automatically; shown masked — first four and last four characters — in the interface) and the result of the last check</td><td>same</td><td>So Pro stays unlocked and the key can be re-checked with Polar</td></tr>
+      <tr><td>Licence key you enter (kept locally so the extension can re-check it automatically; shown masked — first four and last four characters — in the interface) and the result of the last check</td><td>same</td><td>So Pro stays unlocked and the key can be re-checked with Gumroad</td></tr>
     </tbody>
   </table>
   </div>
@@ -154,13 +154,13 @@
 
 <section id="network">
   <h2>4. The only network request</h2>
-  <p>If you enter a Pro licence key, the extension sends <strong>that key</strong> (plus the product's public organisation id and, when configured, the benefit id) to Polar at <code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code> to check whether the key is valid. This is Polar's public client endpoint and it requires no account or token.</p>
+  <p>If you enter a Pro licence key, the extension sends <strong>that key</strong> (plus the product's public product id and <code>increment_uses_count=false</code>) to Gumroad at <code>https://api.gumroad.com/v2/licenses/verify</code> to check whether the key is valid. This is Gumroad's public license-verify endpoint and it requires no account or token.</p>
   <ul>
-    <li><strong>Sent:</strong> the licence key, the organisation id, and optionally the benefit id.</li>
+    <li><strong>Sent:</strong> the licence key, the product id, and <code>increment_uses_count=false</code>.</li>
     <li><strong>Not sent:</strong> any video title, video id, loop, timestamp, setting, or usage statistic.</li>
-    <li><strong>When:</strong> when you enter or replace the key, when Chrome starts, and about once a day after that while a key is stored. If a subscription ends or the key is revoked, the next check returns the extension to the Free plan.</li>
-    <li>Polar's handling of that request is covered by <a href="https://polar.sh/legal/privacy" rel="noopener">Polar's privacy policy</a>.</li>
-    <li>The key and the result (valid, invalid, expiry date) are stored locally so the check can run again. If the check cannot reach Polar, a previously verified key keeps working for up to 7 days; after that Pro pauses until a check succeeds again.</li>
+    <li><strong>When:</strong> when you enter or replace the key, when Chrome starts, and about once a day after that while a key is stored. If a purchase is refunded or a subscription ends, the next check returns the extension to the Free plan.</li>
+    <li>Gumroad's handling of that request is covered by <a href="https://gumroad.com/privacy" rel="noopener">Gumroad's privacy policy</a>.</li>
+    <li>The key and the result (valid, invalid, expiry date) are stored locally so the check can run again. If the check cannot reach Gumroad, a previously verified key keeps working for up to 7 days; after that Pro pauses until a check succeeds again.</li>
     <li>Without a licence key the extension makes no request at all. The QA run asserts this: every host the extension touched was YouTube.</li>
   </ul>
 </section>
@@ -189,9 +189,9 @@
     <tbody>
       <tr><td><code>storage</code></td><td>Keep your saved loops and settings locally.</td></tr>
       <tr><td><code>activeTab</code>, <code>scripting</code></td><td>Re-attach the loop to a YouTube tab that was already open when the extension was installed or updated.</td></tr>
-      <tr><td><code>alarms</code></td><td>Re-check the stored Pro licence key with Polar at browser start-up and about once a day, so a cancelled subscription returns the extension to Free.</td></tr>
+      <tr><td><code>alarms</code></td><td>Re-check the stored Pro licence key with Gumroad at browser start-up and about once a day, so a refunded purchase or ended subscription returns the extension to Free.</td></tr>
       <tr><td>Host access: <code>youtube.com</code> and <code>m.youtube.com</code></td><td>Read the video id, title and player position, and control the loop on the video you are watching.</td></tr>
-      <tr><td>Host access: <code>api.polar.sh</code></td><td>Check a Pro key after you enter one and re-check it automatically.</td></tr>
+      <tr><td>Host access: <code>api.gumroad.com</code></td><td>Check a Pro key after you enter one and re-check it automatically.</td></tr>
     </tbody>
   </table>
   </div>
@@ -224,14 +224,14 @@
     <li><strong>읽는 것:</strong> YouTube 영상의 영상 ID·제목·길이·현재 재생 위치뿐입니다. 구글 계정·시청 기록·추천·댓글·쿠키·다른 탭은 읽지 않습니다.</li>
     <li><strong>영상 페이지에서 하는 일:</strong> 보고 있는 영상의 재생 위치 이동과 재생 속도 변경뿐이며, YouTube 화면을 입력하거나 조작하지 않습니다.</li>
     <li><strong>저장하는 곳:</strong> 브라우저 프로필의 <code>chrome.storage.local</code>. 저장 목록에서 ✕로 지우거나 확장을 제거하면 삭제됩니다. 입력한 라이선스 키는 자동 재검증을 위해 이 저장소에 보관하고(화면 표시는 앞뒤 4자만 마스킹), 검증 결과도 함께 저장합니다.</li>
-    <li><strong>외부 통신:</strong> Pro 라이선스 키를 넣었을 때, 브라우저 시작 시, 그리고 키를 보관하는 동안 하루에 약 한 번의 Polar 공개 엔드포인트 검증뿐이며, 키와 조직 ID(및 설정된 경우 혜택 ID)만 보냅니다. 영상·제목·구간·설정은 보내지 않습니다. 키가 없으면 외부 요청이 전혀 없습니다.</li>
+    <li><strong>외부 통신:</strong> Pro 라이선스 키를 넣었을 때, 브라우저 시작 시, 그리고 키를 보관하는 동안 하루에 약 한 번의 Gumroad 공개 엔드포인트 검증뿐이며, 키와 공개 상품 ID만 보냅니다. 영상·제목·구간·설정은 보내지 않습니다. 키가 없으면 외부 요청이 전혀 없습니다.</li>
     <li><strong>하지 않는 것:</strong> 분석·광고·추적 코드, 데이터 판매·공유, 원격 코드 실행 모두 없습니다.</li>
     <li><strong>문의:</strong> <a href="mailto:212000@naver.com">212000@naver.com</a></li>
   </ul>
 </section>
 
 <footer>
-  <p>LoopCraft AB — Privacy Policy · Effective 2026-12-19 · This page is the canonical policy URL for the Chrome Web Store listing. Not affiliated with YouTube or Google.</p>
+  <p>LoopCraft AB — Privacy Policy · Effective 2026-12-21 · This page is the canonical policy URL for the Chrome Web Store listing. Not affiliated with YouTube or Google.</p>
 </footer>
 
 </div>

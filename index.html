@@ -405,7 +405,7 @@
         </li>
         <li>
           <span class="check"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.4l2.6 2.6L10 3.4"/></svg></span>
-          <span><b>One request, only if you buy Pro</b>The licence check sends the key to Polar and nothing else.</span>
+          <span><b>One request, only if you buy Pro</b>The licence check sends the key to Gumroad and nothing else.</span>
         </li>
       </ul>
     </div>
@@ -435,7 +435,7 @@
       <div class="section-head">
         <p class="kicker">Pricing</p>
         <h2>Free to start. Pro when you need it.</h2>
-        <p class="sub">Pro is a licence key from our Polar store. It unlocks on the browser where you enter it — no account is created inside the extension. Launch pricing: $2.99/month, $19/year or $39 lifetime, and monthly and yearly plans start with a 7-day free trial.</p>
+        <p class="sub">Pro is a licence key from our Gumroad store. It unlocks on the browser where you enter it — no account is created inside the extension. Pricing: $19/year with a 7-day free trial, or $39 lifetime (one-time). Every purchase comes with a 7-day money-back guarantee.</p>
       </div>
       <div class="plans">
         <div class="plan">
@@ -453,11 +453,11 @@
           <p class="foot">Free stays free. Nothing you saved is ever locked behind a payment.</p>
         </div>
         <div class="plan pro">
-          <h3>Pro <span class="badge">Launch pricing</span></h3>
+          <h3>Pro <span class="badge">Gumroad checkout</span></h3>
           <p class="for">For a vault you actually work out of.</p>
-          <p class="price"><span class="num">$2.99</span><span class="per">/ month</span></p>
-          <p class="price-alt">or <b>$19 / year</b> — save 47% · or <b>$39 lifetime</b> — one payment</p>
-          <p class="trial"><b>7-day free trial</b> on the monthly and yearly plans — no charge for 7 days. Cancel before it ends and you pay nothing.</p>
+          <p class="price"><span class="num">$19</span><span class="per">/ year</span></p>
+          <p class="price-alt">or <b>$39 lifetime</b> — one payment</p>
+          <p class="trial"><b>7-day free trial</b> on the yearly plan — no charge for 7 days. Cancel before it ends and you pay nothing.</p>
           <ul>
             <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Everything in Free</li>
             <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Unlimited folders</li>
@@ -468,15 +468,15 @@
           <div class="cta">
             <button class="btn btn-primary" type="button" disabled aria-disabled="true">Checkout opens at launch</button>
           </div>
-          <p class="cta-note">Payments are closed for now — the Chrome Web Store listing is not live yet. Pricing above is the planned launch pricing; Polar checkout opens here once the listing goes live.</p>
+          <p class="cta-note">Payments are closed for now — the Chrome Web Store listing is not live yet. Gumroad checkout (yearly $19 · lifetime $39) opens here once the listing goes live.</p>
           <p class="foot">7-day money-back guarantee. Cancel any time and the extension returns to Free. A lifetime key is a one-time purchase and does not expire.</p>
         </div>
       </div>
       <p class="pricing-note">
-        <strong>How the licence works:</strong> monthly and yearly plans start with a 7-day free trial. After checkout, Polar shows your key. Paste it into the
-        extension’s settings and Pro unlocks. If a subscription ends, the key stops validating and the
+        <strong>How the licence works:</strong> the yearly plan starts with a 7-day free trial. After checkout, Gumroad emails your key (it is also on your Gumroad receipt). Paste it into the
+        extension’s settings and Pro unlocks. If a purchase is refunded or a subscription ends, the key stops validating and the
         extension goes back to Free — the chats you saved stay readable and exportable one by one.
-        When a key has already been verified and the extension cannot reach Polar (offline or a
+        When a key has already been verified and the extension cannot reach Gumroad (offline or a
         service outage), Pro keeps working for up to 7 days (<code>GRACE_DAYS: 7</code>) from the last
         successful check; after 7 days without a successful check it returns to Free, keeps your key,
         and Pro comes back on the next successful check. This applies to lifetime keys too.
@@ -513,7 +513,7 @@
         <details>
           <summary>What can the extension actually see?</summary>
           <div class="answer">
-            <p>Only the conversation open on those three sites, and only when you ask it to save. Host permissions are limited to those domains plus <code>api.polar.sh</code> for the optional licence check. Nothing else is read. The only data that leaves your browser is the licence key you enter for Pro, which is sent to Polar to verify it.</p>
+            <p>Only the conversation open on those three sites, and only when you ask it to save. Host permissions are limited to those domains plus <code>api.gumroad.com</code> for the optional licence check. Nothing else is read. The only data that leaves your browser is the licence key you enter for Pro, which is sent to Gumroad to verify it.</p>
           </div>
         </details>
         <details>
@@ -525,19 +525,19 @@
         <details>
           <summary>How does the 7-day free trial work?</summary>
           <div class="answer">
-            <p>Monthly and yearly Pro plans start with a 7-day free trial. You enter payment details at Polar checkout, but nothing is charged for the first 7 days. Cancel before the trial ends and you pay nothing; if you do nothing, the subscription starts at the end of the trial. The $39 lifetime option is a one-time purchase and does not include a trial.</p>
+            <p>The yearly Pro plan starts with a 7-day free trial. You enter payment details at Gumroad checkout, but nothing is charged for the first 7 days. Cancel before the trial ends and you pay nothing; if you do nothing, the subscription starts at the end of the trial. The $39 lifetime option is a one-time purchase and does not include a trial. Every purchase also comes with a 7-day money-back guarantee.</p>
           </div>
         </details>
         <details>
-          <summary>What happens if the licence check can’t reach Polar?</summary>
+          <summary>What happens if the licence check can’t reach Gumroad?</summary>
           <div class="answer">
-            <p>Your licence key is sent to Polar when you activate Pro and re-checked about once a day. If that check cannot reach Polar (for example, you are offline), a key that was already verified keeps Pro working for up to 7 days (<code>GRACE_DAYS: 7</code>) from the last successful check. After 7 days without a successful check, the extension returns to Free until the next successful check — your saved key is kept, and this applies to lifetime keys too. Your conversations never leave your computer; only the licence key is sent, and only for this check.</p>
+            <p>Your licence key is sent to Gumroad when you activate Pro and re-checked about once a day. If that check cannot reach Gumroad (for example, you are offline), a key that was already verified keeps Pro working for up to 7 days (<code>GRACE_DAYS: 7</code>) from the last successful check. After 7 days without a successful check, the extension returns to Free until the next successful check — your saved key is kept, and this applies to lifetime keys too. Your conversations never leave your computer; only the licence key is sent, and only for this check.</p>
           </div>
         </details>
         <details>
           <summary>How do refunds work?</summary>
           <div class="answer">
-            <p>Seven days, no questions asked. Email <a href="mailto:212000@naver.com">212000@naver.com</a> with your Polar order number and we refund the payment.</p>
+            <p>Seven days, no questions asked. Email <a href="mailto:212000@naver.com">212000@naver.com</a> with your Gumroad order number and we refund the payment.</p>
           </div>
         </details>
         <details>
@@ -584,7 +584,7 @@
       AI Chat Vault is an independent Chrome extension for saving, organising, searching and exporting
       conversations from ChatGPT, Claude and Gemini. It is not affiliated with, endorsed by or sponsored by
       OpenAI, Anthropic or Google. ChatGPT, Claude and Gemini are trademarks of their respective owners.
-      Conversations stay in your browser; the only optional network request is the Pro licence check with Polar.
+      Conversations stay in your browser; the only optional network request is the Pro licence check with Gumroad.
     </p>
     <p class="copyright">© 2026 AI Chat Vault · Version 1.0.0</p>
   </div>
@@ -601,7 +601,6 @@
   "url": "https://jinkweonjeong.github.io/ai-chat-vault/",
   "offers": [
     { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
-    { "@type": "Offer", "name": "Pro monthly", "price": "2.99", "priceCurrency": "USD" },
     { "@type": "Offer", "name": "Pro yearly", "price": "19", "priceCurrency": "USD" },
     { "@type": "Offer", "name": "Pro lifetime", "price": "39", "priceCurrency": "USD" }
   ]
